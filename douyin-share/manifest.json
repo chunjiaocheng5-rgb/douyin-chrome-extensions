@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "抖音 · 好片分享",
+  "version": "1.0.0",
+  "description": "按关键词筛选五分钟内的视频并分享给指定联系人，默认暂停。",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "好片分享 · 点击暂停或恢复"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.douyin.com/",
+        "https://www.douyin.com/?*",
+        "https://www.douyin.com/jingxuan*"
+      ],
+      "js": ["rules.js", "feed.js"]
+    },
+    {
+      "matches": ["https://www.douyin.com/chat*"],
+      "js": ["contacts.js"]
+    }
+  ]
+}
