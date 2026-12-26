@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "抖音私信 · 已阅",
+  "version": "1.0.0",
+  "description": "按排除名单自动回复单聊未读消息，默认暂停。",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "已阅 · 点击暂停或恢复"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.douyin.com/chat*"],
+      "js": ["reply.js"]
+    },
+    {
+      "matches": ["https://www.douyin.com/chat*"],
+      "js": ["contacts.js"]
+    }
+  ]
+}
